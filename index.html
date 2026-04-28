@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izborne preferencije CG — Spektrum Analitika, april 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f4f0; font-family: 'DM Sans', sans-serif; display: flex; justify-content: center; padding: 2rem 1rem; min-height: 100vh; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); max-width: 680px; width: 100%; padding: 2rem; }
+  .inf-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; background: #E6F1FB; color: #185FA5; margin-bottom: 8px; }
+  .inf-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #111; margin: 0 0 4px; line-height: 1.2; }
+  .inf-sub { font-size: 13px; color: #777; margin: 0 0 1.25rem; }
+  .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee; }
+  .meta-card { flex: 1; min-width: 110px; background: #f8f7f4; border-radius: 8px; padding: 10px 14px; }
+  .meta-lbl { font-size: 11px; color: #aaa; margin-bottom: 2px; }
+  .meta-val { font-size: 15px; font-weight: 500; color: #111; }
+  .callout { border-left: 3px solid #378ADD; padding: 9px 14px; margin: 0 0 1.5rem; background: #f0f6fd; border-radius: 0 8px 8px 0; font-size: 13px; color: #222; line-height: 1.5; }
+  .sec-label { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: #aaa; margin: 0 0 0.75rem; }
+  .chart-wrap { position: relative; width: 100%; height: 270px; margin-bottom: 0.5rem; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #777; }
+  .legend-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .divider { height: 1px; background: #eee; margin: 1.5rem 0; }
+  .party-row { cursor: pointer; border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; border: 1px solid #eee; transition: background 0.15s; }
+  .party-row:hover { background: #f8f7f4; }
+  .party-row.active { border-color: #ccc; background: #f8f7f4; }
+  .party-top { display: flex; align-items: center; gap: 10px; }
+  .party-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .party-name { font-size: 14px; font-weight: 500; color: #111; flex: 1; min-width: 0; }
+  .party-fullname { font-size: 11px; color: #999; font-weight: 400; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .party-pct { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #111; min-width: 44px; text-align: right; }
+  .toggle-icon { font-size: 11px; color: #bbb; transition: transform 0.25s; }
+  .party-row.active .toggle-icon { transform: rotate(180deg); }
+  .bar-wrap { margin-top: 8px; }
+  .bar-bg { height: 5px; background: #eee; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+  .detail-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.2s ease; opacity: 0; }
+  .detail-panel.open { max-height: 180px; opacity: 1; }
+  .detail-inner { padding-top: 10px; border-top: 1px solid #eee; margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dstat { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 8px 10px; }
+  .dstat-lbl { font-size: 11px; color: #aaa; margin-bottom: 2px; }
+  .dstat-val { font-size: 13px; font-weight: 500; color: #111; }
+  .rank-badge { font-size: 10px; font-weight: 500; background: #f0f0ee; color: #999; padding: 2px 6px; border-radius: 4px; margin-right: 2px; }
+  .footer-note { font-size: 11px; color: #bbb; margin-top: 1.5rem; line-height: 1.6; border-top: 1px solid #eee; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div>
+    <span class="inf-tag">Anketa · april 2026</span>
+    <p class="inf-title">Izborne preferencije u Crnoj Gori</p>
+    <p class="inf-sub">Spektrum Analitika · 11–23. april 2026</p>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-card"><div class="meta-lbl">Ispitanika</div><div class="meta-val">1.008</div></div>
+    <div class="meta-card"><div class="meta-lbl">Greška mjerenja</div><div class="meta-val">±3,01%</div></div>
+    <div class="meta-card"><div class="meta-lbl">Interval povjerenja</div><div class="meta-val">95%</div></div>
+    <div class="meta-card"><div class="meta-lbl">Iznad cenzusa</div><div class="meta-val">8 stranaka</div></div>
+  </div>
+
+  <div class="callout">DPS vodi sa <strong>26,3%</strong>, ispred PES-a za <strong>6,1 procentnih poena</strong>. NSD je treća snaga sa podrškom od 15,1%.</div>
+
+  <p class="sec-label">Podrška birača (%)</p>
+  <div class="chart-wrap">
+    <canvas id="pollChart" role="img" aria-label="Stupčasti grafikon podrške strankama: DPS 26.3, PES 20.2, NSD 15.1, DNP 7.5, BS 6.7, Demokrate 6.4, URA 5.4, ES 4.6">DPS 26.3%, PES 20.2%, NSD 15.1%, DNP 7.5%, BS 6.7%, Demokrate 6.4%, URA 5.4%, ES 4.6%</canvas>
+  </div>
+  <div class="legend-row" id="legendRow"></div>
+
+  <div class="divider"></div>
+  <p class="sec-label">Detalji po strankama — kliknite za više</p>
+  <div id="listView"></div>
+
+  <div class="footer-note">Standardna statistička greška mjerenja iznosi ±3,01% za pojave sa incidencom od 50% sa intervalom povjerenja od 95%. Izvor: Spektrum Analitika, april 2026.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const parties = [
+  { abbr: 'DPS',       name: 'Demokratska partija socijalista',  pct: 26.3, desc: 'Vladajuća stranka do 2020, najduže na vlasti u istoriji Crne Gore.' },
+  { abbr: 'PES',       name: 'Pokret Evropa sad',                pct: 20.2, desc: 'Pokret osnovan 2021, osvajač izbora 2023. godine.' },
+  { abbr: 'NSD',       name: 'Nova srpska demokratija',          pct: 15.1, desc: 'Srpski demokratski blok, treća snaga po popularnosti.' },
+  { abbr: 'DNP',       name: 'Demokratska narodna partija',      pct: 7.5,  desc: 'Dio bivšeg Demokratskog fronta.' },
+  { abbr: 'BS',        name: 'Bošnjačka stranka',                pct: 6.7,  desc: 'Stranka bošnjačkog naroda u Crnoj Gori.' },
+  { abbr: 'Demokrate', name: 'Demokratska Crna Gora',            pct: 6.4,  desc: 'Građanska opoziciona stranka.' },
+  { abbr: 'URA',       name: 'Građanski pokret URA',             pct: 5.4,  desc: 'Ekološki i građanski pokret.' },
+  { abbr: 'ES',        name: 'Evropski savez',                   pct: 4.6,  desc: 'Koalicija proevropski orijentisanih stranaka.' }
+];
+
+const colors = ['#042C53','#185FA5','#378ADD','#85B7EB','#5F5E5A','#888780','#B4B2A9','#D3D1C7'];
+
+const legendRow = document.getElementById('legendRow');
+parties.forEach((p, i) => {
+  legendRow.innerHTML += `<span class="legend-item"><span class="legend-sq" style="background:${colors[i]}"></span>${p.abbr} ${p.pct}%</span>`;
+});
+
+new Chart(document.getElementById('pollChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: parties.map(p => p.abbr),
+    datasets: [{
+      data: parties.map(p => p.pct),
+      backgroundColor: colors,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          title: items => parties[items[0].dataIndex].abbr,
+          label: item => ` ${item.raw}%  —  ${parties[item.dataIndex].name}`
+        },
+        backgroundColor: '#fff',
+        titleColor: '#111',
+        bodyColor: '#555',
+        borderColor: 'rgba(0,0,0,0.1)',
+        borderWidth: 0.5,
+        padding: 10
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { color: '#888', font: { size: 12, family: 'DM Sans' }, autoSkip: false }
+      },
+      y: {
+        grid: { color: 'rgba(0,0,0,0.06)' },
+        ticks: { color: '#aaa', font: { size: 11 }, callback: v => v + '%' },
+        max: 32
+      }
+    }
+  }
+});
+
+const listView = document.getElementById('listView');
+parties.forEach((p, i) => {
+  const barW = Math.round((p.pct / 30) * 100);
+  const leaderBadge = i === 0
+    ? `<span style="font-size:10px;padding:2px 7px;border-radius:3px;background:#E6F1FB;color:#0C447C;margin-left:4px;">lider</span>`
+    : '';
+  listView.innerHTML += `
+  <div class="party-row" id="row${i}" onclick="toggleDetail(${i})">
+    <div class="party-top">
+      <span class="rank-badge">${i+1}</span>
+      <span class="party-dot" style="background:${colors[i]}"></span>
+      <span class="party-name">${p.abbr}${leaderBadge}<span class="party-fullname">${p.name}</span></span>
+      <span class="party-pct">${p.pct}%</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-bg"><div class="bar-fill" style="width:${barW}%;background:${colors[i]}"></div></div>
+    </div>
+    <div class="detail-panel" id="detail${i}">
+      <div class="detail-inner">
+        <div class="dstat"><div class="dstat-lbl">Rang</div><div class="dstat-val">${i+1}. od 8</div></div>
+        <div class="dstat"><div class="dstat-lbl">Podrška</div><div class="dstat-val">${p.pct}%</div></div>
+        <div class="dstat" style="grid-column:1/-1"><div class="dstat-lbl">O stranci</div><div class="dstat-val" style="font-size:12px;font-weight:400;line-height:1.4">${p.desc}</div></div>
+      </div>
+    </div>
+  </div>`;
+});
+
+function toggleDetail(i) {
+  const row    = document.getElementById('row' + i);
+  const panel  = document.getElementById('detail' + i);
+  const isOpen = panel.classList.contains('open');
+  document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.party-row').forEach(r => r.classList.remove('active'));
+  if (!isOpen) { panel.classList.add('open'); row.classList.add('active'); }
+}
+</script>
+</body>
+</html>
